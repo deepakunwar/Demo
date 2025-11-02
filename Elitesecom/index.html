@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Elitesecom.ai — One-click solution for e-commerce businesses. Multichannel order & inventory management, shipping integration, D2C and more." />
+  <title>Elitesecom.ai — One-click e-commerce solutions</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* near-black */
+      --card:#ffffff;
+      --muted:#64748b;
+      --accent:#0ea5a6; /* teal */
+      --primary:#0ea5ff; /* blue-ish */
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxwidth:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#f8fafc 0%, #f1f5f9 100%);color:#0f1724}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:0 20px}
+
+    /* NAVBAR */
+    header{background:transparent;padding:18px 0;position:sticky;top:0;z-index:30}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+
+    nav ul{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+    nav li{font-size:15px;color:var(--muted)}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:600;border:1px solid transparent;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,36,0.06)}
+    .hamburger{display:none;border:0;background:transparent}
+
+    /* HERO */
+    .hero{padding:56px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center}
+    .eyebrow{display:inline-block;padding:6px 10px;background:linear-gradient(90deg,#dbeafe,#ecfeff);border-radius:999px;font-weight:600;color:#064e3b;font-size:13px}
+    h2{font-size:38px;margin:16px 0 12px;line-height:1.04}
+    .lead{color:var(--muted);font-size:17px;margin-bottom:20px}
+    .hero-ctas{display:flex;gap:12px}
+    .card-hero{background:white;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.08)}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{padding:8px 12px;background:var(--glass);border-radius:10px;font-weight:700;color:#083344}
+
+    /* SERVICES */
+    .section{padding:64px 0}
+    .section h3{font-size:22px;margin-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{background:white;border-radius:12px;padding:18px;box-shadow:0 6px 26px rgba(2,6,23,0.06)}
+    .service-card h4{margin:0 0 8px}
+    .service-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Integrations - logos */
+    .logos{display:flex;gap:18px;align-items:center;overflow:hidden;padding:10px 0}
+    .logos img{height:34px;opacity:.85}
+
+    /* Testimonials */
+    .testi{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center}
+    .carousel{position:relative}
+    .slide{display:none;padding:18px 20px;background:linear-gradient(180deg,#ffffff,#f8fafc);border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .slide.active{display:block}
+    .controls{display:flex;gap:8px;margin-top:12px}
+
+    /* PRICING */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .plan{background:white;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06);text-align:center}
+    .plan h4{margin:0 0 8px}
+    .plan .price{font-size:22px;font-weight:800;margin:6px 0}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    form{background:white;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef5;margin-bottom:10px;font-size:15px}
+    button[type=submit]{width:100%}
+
+    footer{padding:30px 0;background:transparent;margin-top:30px}
+    .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .pricing{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .hamburger{display:inline-block}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .testi{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{padding:6px 10px;border-radius:999px;background:var(--glass);display:inline-block}
+
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <h1>Elitesecom.ai</h1>
+          <div class="small muted">One-click solution for e-commerce</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li>Home</li>
+          <li>Services</li>
+          <li>Integration</li>
+          <li>Customers</li>
+          <li>About</li>
+          <li>Blog</li>
+          <li>Contact</li>
+        </ul>
+      </nav>
+
+      <div class="cta">
+        <button class="btn btn-ghost">Talk to Us</button>
+        <button class="btn btn-primary">Request a Demo</button>
+        <button class="hamburger" aria-label="menu" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Trusted by 250+ marketplaces</span>
+          <h2>One-click solution for e-commerce businesses</h2>
+          <p class="lead">Making order management effortless for businesses of all sizes. At Elitsecom, we believe in saving your time, reducing errors, and delivering smarter solutions for your e-commerce success.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary">Request a Demo</button>
+            <button class="btn btn-ghost">Explore Services</button>
+          </div>
+
+          <div class="stats" style="margin-top:18px">
+            <div class="stat">250+ Marketplaces</div>
+            <div class="stat">99.9% Uptime</div>
+            <div class="stat">24/7 Support</div>
+          </div>
+
+          <section class="section" style="padding-top:26px">
+            <h3>Our Services</h3>
+            <div class="grid" style="margin-top:12px">
+              <div class="service-card">
+                <h4>Multichannel Order Management</h4>
+                <p>Seamlessly manage orders across multiple sales channels from one platform.</p>
+              </div>
+              <div class="service-card">
+                <h4>Inventory Management</h4>
+                <p>Effortlessly track, manage, and optimize your inventory in real time.</p>
+              </div>
+              <div class="service-card">
+                <h4>Warehouse Management System</h4>
+                <p>Streamline warehousing, fulfillment and returns with automated workflows.</p>
+              </div>
+
+              <div class="service-card">
+                <h4>Omni-Channel System</h4>
+                <p>Deliver seamless customer experiences across every touchpoint.</p>
+              </div>
+              <div class="service-card">
+                <h4>Reco Automates Payment</h4>
+                <p>Automated, secure payment reconciliation to reduce errors and save time.</p>
+              </div>
+              <div class="service-card">
+                <h4>Shipping Integration</h4>
+                <p>Connect with major carriers to automate shipping and tracking.</p>
+              </div>
+
+              <div class="service-card">
+                <h4>Marketplace Integration</h4>
+                <p>Connect to marketplaces & sync inventory and orders automatically.</p>
+              </div>
+              <div class="service-card">
+                <h4>D2C</h4>
+                <p>Empower brands to sell directly to customers with analytics and campaigns.</p>
+              </div>
+              <div class="service-card">
+                <h4>Seller Management Panel</h4>
+                <p>A dashboard to manage vendors, catalogs and performance metrics.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <aside>
+          <div class="card-hero">
+            <h4>Elitesecom Mobile App</h4>
+            <p class="muted">Manage inventory, track orders and analyze sales on the go.</p>
+            <div style="height:12px"></div>
+            <img src="https://via.placeholder.com/380x220.png?text=App+Preview" alt="app" style="width:100%;border-radius:10px;display:block">
+            <div style="height:10px"></div>
+            <div class="pill">Available on iOS & Android</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <h3>Integration</h3>
+          <p class="muted">250+ Marketplace Integration</p>
+        </div>
+        <div class="small muted">Logos scrolling — static demo</div>
+      </div>
+
+      <div class="logos" style="margin-top:12px">
+        <img src="https://via.placeholder.com/100x34?text=Amazon" alt="Amazon">
+        <img src="https://via.placeholder.com/100x34?text=Flipkart" alt="Flipkart">
+        <img src="https://via.placeholder.com/100x34?text=Shopify" alt="Shopify">
+        <img src="https://via.placeholder.com/100x34?text=eBay" alt="eBay">
+        <img src="https://via.placeholder.com/100x34?text=Myntra" alt="Myntra">
+      </div>
+    </section>
+
+    <section class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h3>Testimonials</h3>
+          <p class="muted">What our customers say</p>
+        </div>
+        <div class="small muted">Rated 4.8 / 5 by customers</div>
+      </div>
+
+      <div class="testi" style="margin-top:14px">
+        <div class="carousel">
+          <div class="slide active" id="s1">
+            <p>"Elitesecom transformed our backend operations — orders, inventory and reconciliations all unified. Our ticket volume dropped by 60%."</p>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+              <img src="https://via.placeholder.com/48" alt="av" style="border-radius:999px">
+              <div>
+                <div style="font-weight:700">Priya Sharma</div>
+                <div class="muted">Head — Operations, RetailCo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="s2">
+            <p>"Amazing integration layer — connecting marketplaces & synchronizing inventory became effortless."</p>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+              <img src="https://via.placeholder.com/48" alt="av" style="border-radius:999px">
+              <div>
+                <div style="font-weight:700">Rohit Verma</div>
+                <div class="muted">E-commerce Manager, BrandX</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn btn-ghost" onclick="prevTestimonial()">◀</button>
+            <button class="btn btn-ghost" onclick="nextTestimonial()">▶</button>
+          </div>
+        </div>
+
+        <aside class="card-hero">
+          <h4>Dashboard & Report</h4>
+          <p class="muted">Track and visualize key metrics with real-time dashboards and automated alerts.</p>
+          <div style="height:12px"></div>
+          <img src="https://via.placeholder.com/300x160?text=Dashboard" alt="dash" style="width:100%;border-radius:8px">
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Pricing</h3>
+      <p class="muted">Choose a plan that fits your business size</p>
+
+      <div class="pricing" style="margin-top:12px">
+        <div class="plan">
+          <h4>Basic</h4>
+          <div class="price">₹9,999 / mo</div>
+          <p class="muted">For small sellers & startups</p>
+          <div style="height:12px"></div>
+          <ul style="text-align:left;color:var(--muted);">
+            <li>Multichannel orders</li>
+            <li>Basic inventory</li>
+            <li>10 marketplace integrations</li>
+          </ul>
+          <div style="height:12px"></div>
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+
+        <div class="plan">
+          <h4>Professional</h4>
+          <div class="price">₹24,999 / mo</div>
+          <p class="muted">For growing businesses</p>
+          <div style="height:12px"></div>
+          <ul style="text-align:left;color:var(--muted);">
+            <li>All Basic + Advanced inventory</li>
+            <li>50+ marketplace integrations</li>
+            <li>Shipping & Reco automation</li>
+          </ul>
+          <div style="height:12px"></div>
+          <button class="btn btn-primary">Start Free Trial</button>
+        </div>
+
+        <div class="plan">
+          <h4>Enterprise</h4>
+          <div class="price">Custom Pricing</div>
+          <p class="muted">For large enterprises</p>
+          <div style="height:12px"></div>
+          <ul style="text-align:left;color:var(--muted);">
+            <li>Dedicated support</li>
+            <li>Custom integrations</li>
+            <li>On-prem / hybrid options</li>
+          </ul>
+          <div style="height:12px"></div>
+          <button class="btn btn-primary">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Contact Us</h3>
+      <div class="contact-grid" style="margin-top:12px">
+        <div>
+          <p class="muted">Have questions? Talk to our team and request a demo.</p>
+          <div style="height:14px"></div>
+          <div style="background:white;padding:14px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)">
+            <div style="font-weight:700">contact@elitesecom.ai</div>
+            <div class="muted">+91 94038 93414</div>
+            <div style="height:10px"></div>
+            <div class="muted">Our Socials</div>
+            <div style="height:8px"></div>
+            <div style="display:flex;gap:8px">
+              <div class="pill">Instagram</div>
+              <div class="pill">YouTube</div>
+              <div class="pill">Facebook</div>
+              <div class="pill">Twitter</div>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault();alert('Demo request sent — this is a demo frontend.');">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="text" placeholder="Company (optional)">
+          <textarea rows="4" placeholder="Message / requirements"></textarea>
+          <button type="submit" class="btn btn-primary">Request a Demo</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo">E</div>
+          <div>
+            <div style="font-weight:700">Elitesecom.ai</div>
+            <div class="small muted">One-click solution for e-commerce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="small muted">Product • Services • Integration • Our Clients • About Us • Blog • FAQs • Contact</div>
+
+      <div style="text-align:right">
+        <div class="small muted">Terms & Conditions • Privacy Policy • Refund Policy</div>
+        <div style="height:8px"></div>
+        <div class="small">© 2025 Elitesecom.ai. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // mobile menu placeholder
+    function toggleMenu(){
+      alert('Mobile menu demo — expand for production');
+    }
+
+    // Testimonial carousel logic
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    function show(i){
+      slides.forEach(s=>s.classList.remove('active'));
+      slides[i].classList.add('active');
+    }
+    function nextTestimonial(){ current = (current+1) % slides.length; show(current); }
+    function prevTestimonial(){ current = (current-1 + slides.length) % slides.length; show(current); }
+
+    // auto rotate
+    setInterval(()=>{ nextTestimonial(); },8000);
+  </script>
+</body>
+</html>
